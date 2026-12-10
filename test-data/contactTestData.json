@@ -1,0 +1,30 @@
+{
+  "validContact": {
+    "name": "Test User",
+    "email": "testuser@example.com",
+    "mobile": "9876543210"
+  },
+  "invalidContact": [
+    {
+      "caseType": "invalid_mobile",
+      "name": "Test User",
+      "email": "testuser@example.com",
+      "mobile": "12345",
+      "expected": "Invalid mobile number"
+    },
+    {
+      "caseType": "invalid_email",
+      "name": "Test User",
+      "email": "invalid-email",
+      "mobile": "9876543210",
+      "expected": "Invalid email"
+    },
+    {
+      "caseType": "empty_fields",
+      "name": "",
+      "email": "",
+      "mobile": "",
+      "expected": "Required field validation"
+    }
+  ]
+}

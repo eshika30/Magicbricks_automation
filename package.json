@@ -1,0 +1,34 @@
+{
+  "name": "eshika-raut-magicbricks",
+  "version": "1.0.0",
+  "description": "Magicbricks automation using Playwright, Cucumber and POM",
+  "type": "commonjs",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:safe": "cucumber-js --tags \"not @SubmitContact\"",
+    "test:chrome": "cross-env BROWSER=chromium cucumber-js --tags \"not @SubmitContact\"",
+    "test:firefox": "cross-env BROWSER=firefox cucumber-js --tags \"not @SubmitContact\"",
+    "test:webkit": "cross-env BROWSER=webkit cucumber-js --tags \"not @SubmitContact\"",
+    "test:positive": "cucumber-js --tags \"@Positive and not @SubmitContact\"",
+    "test:negative": "cucumber-js --tags \"@Negative\"",
+    "test:parameterized": "cucumber-js --tags \"@Parameterized\"",
+    "test:datadriven": "cucumber-js --tags \"@DataDriven\"",
+    "test:budget": "cucumber-js --tags \"@BudgetFilter\"",
+    "test:bhk": "cucumber-js --tags \"@BHKFilter\"",
+    "test:possession": "cucumber-js --tags \"@PossessionFilter\"",
+    "test:contact": "cucumber-js --tags \"@ContactDetails and not @SubmitContact\"",
+    "test:tc01": "cucumber-js --tags \"@TC_01\"",
+    "test:tc02": "cucumber-js --tags \"@TC_02\"",
+    "test:tc03": "cucumber-js --tags \"@TC_03\"",
+    "test:tc04": "cucumber-js --tags \"@TC_04\"",
+    "test:tc05": "cucumber-js --tags \"@TC_05\"",
+    "test:tc06": "cucumber-js --tags \"@TC_06\""
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@types/node": "^26.6.11",
+    "cross-env": "^10.1.0",
+    "playwright": "^1.65.2",
+    "xlsx": "^0.18.5"
+  }
+}
