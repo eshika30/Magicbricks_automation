@@ -1,41 +1,40 @@
-@FunctionalTesting
 Feature: Magicbricks New Projects and Contact Details
 
   Background:
-    Given the user opens the Magicbricks website
-    When the user navigates to the New Projects directory
-    And the user selects Mumbai as the city
+    Given user opens the Magicbricks website
+    When user goes to the New Projects page
+    And user selects Mumbai as the city
 
-  @TC_01 @Positive
+  @FunctionalTesting @TC_01 @Positive
   Scenario: Apply multiple project filters
-    When the user applies a minimum budget of 15 Lac and maximum budget of 40 Lac
-    And the user applies the 1 BHK filter
-    And the user applies the possession filter within 2 years
-    Then the project listings should satisfy all the selected filters
+    When user sets budget from 15 Lac to 40 Lac
+    And user selects 1 BHK filter
+    And user selects possession within 2 years
+    Then project listings should match all selected filters
 
-  @TC_02 @Positive @SubmitContact
+  @FunctionalTesting @TC_02 @Positive @SubmitContact
   Scenario: Submit contact form with valid details
-    When the user opens a project details page
-    And the user submits the contact form using valid test data
-    Then the contact request should be submitted successfully
+    When user opens a project details page
+    And user submits contact form with valid details
+    Then contact request should be submitted successfully
 
-  @TC_03 @Negative @ContactDetails
+  @FunctionalTesting @TC_03 @Negative
   Scenario: Verify contact form validation with invalid email
-    When the user opens a project details page
-    And the user enters valid contact details with an invalid email address
-    And the user submits the contact form
-    Then the application should display email validation
-    But the contact request should not be submitted successfully
+    When user opens a project details page
+    And user enters valid contact details with an invalid email
+    And user submits the contact form
+    Then email validation message should be displayed
+    But contact request should not be submitted
 
-  @TC_04 @Negative
+  @FunctionalTesting @TC_04 @Negative
   Scenario: Apply restrictive filter combination
-    When the user applies a restrictive filter combination with no exact matches
-    Then the directory should reflect that no exact matching project count is available
+    When user applies a restrictive filter combination
+    Then directory should show no exact matching project count
 
-  @TC_05 @Parameterized
+  @FunctionalTesting @TC_05 @Parameterized
   Scenario Outline: Verify BHK filter options
-    When the user selects "<bhk>" configuration
-    Then the project listings should reflect "<bhk>" configuration
+    When user selects "<bhk>" configuration
+    Then project listings should show "<bhk>" configuration
 
     Examples:
       | bhk   |
@@ -43,7 +42,7 @@ Feature: Magicbricks New Projects and Contact Details
       | 2 BHK |
       | 3 BHK |
 
-  @TC_06 @DataDriven @Negative
+  @FunctionalTesting @TC_06 @Negative @DataDriven
   Scenario: Validate contact form with invalid JSON data
-    When the user opens a project details page
-    Then the contact form should validate all invalid datasets from JSON test data
+    When user opens a project details page
+    Then contact form should validate all invalid datasets from JSON

@@ -149,6 +149,15 @@ Reports show total scenarios (`8` across the `6` test cases: `TC_01`=1, `TC_02`=
 
 ---
 
+## Property Valuation (Scenario 2 – Excel Data-Driven)
+- **Feature File**: `features/PropertyValuation.feature` (single scenario `@TC_02_01`: `Check property valuation data sets from Excel`).
+- **Workbook Data**: `test-data/PropertyTestData.xlsx` contains multiple datasets under `TestCaseID = TC_02_01` (`TC_02_01_A`, `TC_02_01_B`, `TC_02_01_C`) with columns `TestCaseID, DataSetID, ProjectName, PropertyType, BHK, SuperBuiltUpArea, AreaUnit, ExpectedResult`.
+- **Expected Result (`Login` vs `Estimate`)**: Unauthenticated sessions are typically redirected to a login prompt (`Login`) after clicking `Get Estimate`. If you supply an optional Playwright storage state file via `PROPERTY_VALUATION_STORAGE_STATE=/path/to/state.json`, `hooks.js` loads it; if the file is missing, it logs a warning and launches cleanly without storage state.
+- **Run Command**: `npx cucumber-js features/PropertyValuation.feature`
+- **Focused Unit Tests**: `node --test tests/PropertyValuationAction.test.js`
+
+---
+
 ## Complete Execution Flow (Beginner Summary)
 1. You run `npm run test:safe` (or `npm test`).
 2. `cucumber-js` reads `cucumber.js` and loads `support/hooks.js`, `step-definitions/newProjects.steps.js`, and `features/newProjects.feature`.

@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run All Browsers in Parallel (Safe)",
+      "type": "npm",
+      "script": "test:regression",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run All Browsers in Parallel (All Scenarios)",
+      "type": "npm",
+      "script": "test:parallel",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

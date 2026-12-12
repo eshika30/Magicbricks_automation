@@ -1,0 +1,6 @@
+{
+  "cucumberTestRunner.profile": "chromium",
+  "cucumberTestRunner.env": {
+    "BROWSER": "chromium"
+  }
+}
